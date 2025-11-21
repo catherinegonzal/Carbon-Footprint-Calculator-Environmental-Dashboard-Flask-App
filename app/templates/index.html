@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Proyecto Integrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        nav {
+            background-color: #0b3d91;
+            padding: 10px 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #0b3d91;
+        }
+        .problema-section {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .problema {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1 1 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .problema img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .explicacion {
+            margin-top: 60px;
+            background-color: #e1f0ff;
+            padding: 40px 20px;
+            border-radius: 10px;
+        }
+        .explicacion p {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú -->
+    <nav>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/grafica1">Emisiones de CO₂</a></li>
+            <li><a href="/grafica2">Calidad del Aire</a></li>
+            <li><a href="/grafica3">Consumo de Electricidad</a></li>
+            <li><a href="/calculadora">Calculadora</a></li>
+        </ul>
+
+        <!-- Submenú derecho -->
+        <div class="nav-right">
+            <a href="/perfil">&#128100; Perfil</a>
+            <a href="/config"><span class="icon-gear">&#9881;</span> Configuración</a>
+        </div>
+    </nav>
+
+    
+    <div class="container">
+        <h1>La Tierra nos está enviando señales</h1>
+        <p style="text-align:center;">Emisiones, calidad del aire y áreas verdes están en peligro. Descubre el impacto global y cómo cada acción cuenta.</p>
+
+        <!-- Sección de problemas -->
+        <div class="problema-section">
+            <div class="problema">
+                <img src="{{ url_for('static', filename='co2.jpeg') }}" alt="Emisiones de CO2">
+                <h2>Emisiones de CO₂</h2>
+                <p>El aumento de CO₂ ha alcanzado niveles históricos, afectando la temperatura global y la estabilidad climática.</p>
+            </div>
+            <div class="problema">
+                <img src="{{ url_for('static', filename='aire.jpg') }}" alt="Calidad del aire">
+                <h2>Calidad del aire</h2>
+                <p>Millones de personas respiran aire contaminado cada día, causando enfermedades y afectando ecosistemas completos.</p>
+            </div>
+            <div class="problema">
+                <img src="{{ url_for('static', filename='luz2.webp') }}" alt="Consumo de electricidad">
+                <h2>Consumo de electricidad</h2>
+                <p>El aumento en el consumo de electricidad, especialmente de fuentes no limpias y no renovables, contribuye significativamente a las emisiones de CO₂.</p>
+            </div>
+        </div>
+
+        <!-- Sección de explicación -->
+        <div class="explicacion">
+            <h2>¿Por qué creamos esta página?</h2>
+            <p>Esta página nace de la necesidad de visibilizar la crisis ambiental global de forma clara y accesible. Queremos que cada persona comprenda cómo sus acciones impactan el planeta y cómo puede contribuir a un cambio real.</p>
+            <p>Los gráficos y datos que presentamos muestran tendencias históricas y comparativas de emisiones, calidad del aire y cobertura verde, permitiendo que cualquier usuario vea la magnitud del problema y reflexione sobre su propia huella ambiental.</p>
+        </div>
+
+    </div>
+</body>
+</html>

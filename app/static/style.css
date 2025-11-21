@@ -1,0 +1,240 @@
+/* === Estilos generales === */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* === Navegación === */
+nav {
+    background-color: #0b3d91;
+    padding: 10px 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* === Contenedor general === */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* === Títulos === */
+h1, h2 {
+    text-align: center;
+    color: #0b3d91;
+}
+
+/* === Sección de problemas === */
+.problema-section {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.problema {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    flex: 1 1 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.problema img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* === Sección de explicación === */
+.explicacion {
+    margin-top: 60px;
+    background-color: #e1f0ff;
+    padding: 40px 20px;
+    border-radius: 10px;
+}
+
+.explicacion p {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    line-height: 1.6;
+}
+
+/* === Sección hero opcional (si usas en inicio) === */
+.hero {
+    text-align: center;
+    background-color: #e6eefc;
+    padding: 60px 20px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.hero img {
+    width: 80%;
+    max-width: 600px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+nav {
+    background-color: #0b3d91;
+    padding: 10px 20px;
+    display: flex;          /* todo en fila */
+    align-items: center;    /* centra verticalmente */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 5px 0;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.nav-right {
+    margin-left: auto;       /* empuja a la derecha */
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 0;
+}
+
+.nav-right a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.icon-gear {
+    font-size: 28px;  /* más grande */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+nav {
+    background-color: #0b3d91;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #0b3d91;
+}
+
+/* Login & Registro */
+.login-container, .registro-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.login-container h1, .registro-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-container input, .registro-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.login-container button, .registro-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #0b3d91;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-container button:hover, .registro-container button:hover {
+    background-color: #0841b3;
+}
+
+a { color: #0b3d91; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Flash messages */
+.flash-success { color: green; text-align: center; }
+.flash-danger { color: red; text-align: center; }
+.flash-warning { color: orange; text-align: center; }
+.flash-info { color: blue; text-align: center; }

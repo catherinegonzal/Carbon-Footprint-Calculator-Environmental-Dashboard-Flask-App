@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Emisiones de CO₂ - Proyecto Integrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/grafica1">Emisiones de CO₂</a></li>
+            <li><a href="/grafica2">Calidad del Aire</a></li>
+            <li><a href="/grafica3">Consumo de Electricidad</a></li>
+            <li><a href="/calculadora">Calculadora</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="/perfil">&#128100; Perfil</a>
+            <a href="/config">&#9881; Configuración</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Emisiones de CO₂ per cápita</h2>
+        <p>El dióxido de carbono es uno de los principales gases de efecto invernadero. Su incremento está directamente relacionado con el cambio climático y actividades humanas como la industria y transporte.</p>
+        <p>Los datos mostrados provienen de <strong>Our World in Data</strong> y reflejan las emisiones promedio por persona.</p>
+
+        <!-- Aquí se muestra la gráfica -->
+        <img src="data:image/png;base64,{{ grafica }}" alt="Gráfica de CO₂">
+    </div>
+</body>
+</html>

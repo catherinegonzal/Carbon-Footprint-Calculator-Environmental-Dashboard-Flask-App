@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Impacto Ambiental</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/grafica1">Emisiones de CO₂</a></li>
+        <li><a href="/grafica2">Calidad del Aire</a></li>
+        <li><a href="/grafica3">Consumo de Electricidad</a></li>
+        <li><a href="/calculadora">Calculadora</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="/perfil">&#128100; Perfil</a>
+        <a href="/config"><span class="icon-gear">&#9881;</span> Configuración</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Calculadora de Huella Ambiental Personal</h1>
+    <p style="text-align:center;">Ingresa tus hábitos y descubre tu impacto sobre el planeta.</p>
+
+    <form method="POST">
+        <div class="problema-section">
+
+            <div class="problema">
+                <h2>Transporte habitual</h2>
+                <select name="transporte" required>
+                    <option value="">Selecciona...</option>
+                    <option value="auto" {% if valores.transporte=='auto' %}selected{% endif %}>Auto particular</option>
+                    <option value="publico" {% if valores.transporte=='publico' %}selected{% endif %}>Transporte público</option>
+                    <option value="bicicleta" {% if valores.transporte=='bicicleta' %}selected{% endif %}>Bicicleta / Caminando</option>
+                    <option value="avion" {% if valores.transporte=='avion' %}selected{% endif %}>Viajes frecuentes en avión</option>
+                </select>
+            </div>
+
+            <div class="problema">
+                <h2>Dieta</h2>
+                <select name="dieta" required>
+                    <option value="">Selecciona...</option>
+                    <option value="carnivora" {% if valores.dieta=='carnivora' %}selected{% endif %}>Alta en carne</option>
+                    <option value="mixta" {% if valores.dieta=='mixta' %}selected{% endif %}>Mixta</option>
+                    <option value="vegetariana" {% if valores.dieta=='vegetariana' %}selected{% endif %}>Vegetariana</option>
+                    <option value="vegana" {% if valores.dieta=='vegana' %}selected{% endif %}>Vegana</option>
+                </select>
+            </div>
+
+            <div class="problema">
+                <h2>Consumo eléctrico</h2>
+                <input type="number" name="electricidad" value="{{ valores.electricidad }}" placeholder="kWh / mes" min="0">
+
+                <div class="pais-section">
+                    <select name="pais">
+                        <option value="">-- Selecciona tu país --</option>
+                        {% for pais in datos_paises %}
+                        <option value="{{ pais }}" {% if valores.pais==pais %}selected{% endif %}>{{ pais }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {% if mensaje_pais %}
+                <div class="resultado-pais" style="margin-top:10px; text-align:center; background:#f5f5f5; padding:10px; border-radius:10px;">
+                    {{ mensaje_pais }}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="problema">
+                <h2>Reciclaje</h2>
+                <select name="reciclaje" required>
+                    <option value="">Selecciona...</option>
+                    <option value="si" {% if valores.reciclaje=='si' %}selected{% endif %}>Sí, regularmente</option>
+                    <option value="parcial" {% if valores.reciclaje=='parcial' %}selected{% endif %}>A veces</option>
+                    <option value="no" {% if valores.reciclaje=='no' %}selected{% endif %}>No</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="boton-centro" style="text-align:center; margin-top:20px;">
+            <button type="submit">Calcular Huella</button>
+        </div>
+    </form>
+
+    {% if huella %}
+    <div style="margin-top:50px; text-align:center;">
+        <h2>Tu huella vs Promedio Global</h2>
+        <img src="data:image/png;base64,{{ grafica_base64 }}" alt="Gráfica de Huella" style="max-width:600px;">
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

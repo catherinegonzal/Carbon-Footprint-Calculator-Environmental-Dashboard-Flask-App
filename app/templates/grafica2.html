@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gráfica 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Menú -->
+    <nav>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/grafica1">Emisiones de CO₂</a></li>
+            <li><a href="/grafica2">Calidad del Aire</a></li>
+            <li><a href="/grafica3">Consumo de Electricidad</a></li>
+            <li><a href="/calculadora">Calculadora</a></li>
+        </ul>
+
+        <!-- Submenú derecho -->
+        <div class="nav-right">
+            <a href="/perfil">&#128100; Perfil</a>
+            <a href="/config"><span class="icon-gear">&#9881;</span> Configuración</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Emisiones de CO₂ per cápita en el mundo 🌍</h2>
+        {{ grafica_html | safe }}
+
+        <!-- NUEVO CONTENIDO ABAJO DEL MAPA -->
+        <section class="info-adicional">
+            <h3>Contexto de las emisiones</h3>
+            <p>
+                Los valores representados muestran las emisiones de CO₂ per cápita de cada país en el año 2023.  
+                Los países con mayor industrialización presentan valores más altos, mientras que los países en desarrollo tienen emisiones menores.
+            </p>
+
+            <h3>Comparativa por regiones</h3>
+            <ul>
+                <li>América del Norte y Europa Occidental: emisiones entre 10 y 18 toneladas per cápita.</li>
+                <li>Asia y Oceanía: gran variación, con países desarrollados cercanos a 15 t y otros por debajo de 5 t.</li>
+                <li>África y América Latina: la mayoría por debajo de 5 t per cápita.</li>
+            </ul>
+
+            <h3>Recomendaciones</h3>
+            <p>
+                Reducir emisiones requiere cambios en energía, transporte y consumo industrial.  
+                Observa cómo los países con políticas ambientales estrictas tienen valores más bajos pese a ser industrializados.
+            </p>
+        </section>
+    </div>
+</body>
+</html>
+
